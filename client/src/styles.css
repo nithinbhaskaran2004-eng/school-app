@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+/* Dark mode is class-based so the in-app toggle can override the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Rebranding: change these custom properties (and the dark equivalents) to
+ * restyle the whole app. Components only reference the semantic names.
+ */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eceff7;
+  --border: #dce1ee;
+  --fg: #171d33;
+  --muted: #5a6479;
+
+  --brand: #4338ca;
+  --brand-fg: #ffffff;
+  --brand-strong: #3730a3;
+  --brand-soft: #ebecff;
+
+  --success: #15803d;
+  --success-soft: #e5f6ea;
+  --warning: #a45a05;
+  --warning-soft: #fdf1de;
+  --danger: #b91c1c;
+  --danger-soft: #fde8e8;
+  --info: #0e6f86;
+  --info-soft: #e2f4f8;
+}
+
+.dark {
+  --bg: #0a0f1e;
+  --surface: #121a2d;
+  --surface-2: #1a2338;
+  --border: #2a3550;
+  --fg: #e9edf8;
+  --muted: #a2aec6;
+
+  --brand: #b4b8ff;
+  --brand-fg: #131735;
+  --brand-strong: #cdd0ff;
+  --brand-soft: #232a4d;
+
+  --success: #6ee7a0;
+  --success-soft: #12301f;
+  --warning: #fbbf6b;
+  --warning-soft: #33270f;
+  --danger: #fca5a5;
+  --danger-soft: #3a1717;
+  --info: #7dd3e8;
+  --info-soft: #10303a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+
+  --color-brand: var(--brand);
+  --color-brandfg: var(--brand-fg);
+  --color-brandstrong: var(--brand-strong);
+  --color-brandsoft: var(--brand-soft);
+
+  --color-success: var(--success);
+  --color-successsoft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warningsoft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-dangersoft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-infosoft: var(--info-soft);
+
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--brand-soft);
+  }
+}
+
+/* Printing (ID cards): show only the card, hide the app chrome. */
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    position: static !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
